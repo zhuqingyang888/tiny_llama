@@ -8,3 +8,11 @@ target_compile_features(tiny_llama PRIVATE cxx_std_17)
 
 enable_testing()
 add_test(NAME smoke_test COMMAND tiny_llama)
+
+add_library(tiny_llama_ops STATIC src/add.cpp)
+target_include_directories(tiny_llama_ops PUBLIC include)
+target_compile_features(tiny_llama_ops PUBLIC cxx_std_17)
+
+add_executable(test_add tests/test_add.cpp)
+target_link_libraries(test_add PRIVATE tiny_llama_ops)
+add_test(NAME add_cpu COMMAND test_add)
