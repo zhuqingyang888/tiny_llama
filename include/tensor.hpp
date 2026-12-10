@@ -22,6 +22,8 @@ class Tensor {
 
         float& at(std::size_t row, std::size_t col);
 
+        const float& at(std::size_t row, std::size_t col) const;
+
         const float* data() const;
 
 };

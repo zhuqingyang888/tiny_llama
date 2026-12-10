@@ -47,6 +47,14 @@ float& Tensor::at(std::size_t row, std::size_t col) {
     return values_[row * cols_ + col];
 }
 
+const float& Tensor::at(std::size_t row, std::size_t col) const{
+    if (row >= rows_ || col >= cols_) {
+        throw std::out_of_range("illegal index");
+    }
+
+    return values_[row * cols_ + col];
+}
+
 const float* Tensor::data() const {
     return values_.data();
 }

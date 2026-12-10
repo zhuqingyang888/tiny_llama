@@ -10,7 +10,7 @@ enable_testing()
 add_test(NAME smoke_test COMMAND tiny_llama)
 
 
-add_library(tiny_llama_ops STATIC src/add.cpp src/tensor.cpp)
+add_library(tiny_llama_ops STATIC src/add.cpp src/tensor.cpp src/matmul.cpp)
 target_include_directories(tiny_llama_ops PUBLIC include)
 target_compile_features(tiny_llama_ops PUBLIC cxx_std_17)
 
@@ -21,3 +21,7 @@ add_test(NAME add_cpu COMMAND test_add)
 add_executable(test_tensor tests/test_tensor.cpp)
 target_link_libraries(test_tensor PRIVATE tiny_llama_ops)
 add_test(NAME tensor COMMAND test_tensor)
+
+add_executable(test_matmul tests/test_matmul.cpp)
+target_link_libraries(test_matmul PRIVATE tiny_llama_ops)
+add_test(NAME matmul_cpu COMMAND test_matmul)
