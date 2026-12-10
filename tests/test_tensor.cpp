@@ -91,5 +91,11 @@ int main() {
         return 1;
     }
 
+    const Tensor& read_only = assigned;
+    if (read_only.at(1, 2) != 22.0f) {
+        std::cerr << "Unexpected value from const Tensor\n";
+        return 1;
+    }
+
     return 0;
 }
